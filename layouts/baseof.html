@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }} – Golden Retriever Zucht{{ else }}{{ .Title }} – {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ if .IsHome }}{{ site.Params.beschreibung }}{{ else }}{{ .Title }} – {{ site.Params.beschreibung }}{{ end }}">
+{{ if site.Params.testseite }}<meta name="robots" content="noindex">
+{{ end }}<link rel="canonical" href="{{ .Permalink }}">
+<link rel="icon" href="data:,">
+{{ with resources.Get "css/seite.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+{{ with resources.Get "js/kontakt.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf"><div class="breite">
+  <a class="marke" href="{{ site.Home.RelPermalink }}">of spicy Meadow</a>
+  <nav aria-label="Hauptmenü">
+    <a href="{{ relref . "/hunde" }}">Unsere Hunde</a>
+    <a href="{{ relref . "/wuerfe" }}">Würfe</a>
+    <a href="{{ relref . "/" }}#kontakt">Kontakt</a>
+  </nav>
+</div></header>
+<main id="inhalt">{{ block "main" . }}{{ end }}</main>
+<footer class="fuss"><div class="breite">
+  <span>Golden Retriever Zucht of spicy Meadow</span>
+  <nav aria-label="Rechtliches"><a href="{{ relref . "/impressum" }}">Impressum</a> <a href="{{ relref . "/datenschutz" }}">Datenschutz</a></nav>
+</div></footer>
+</body>
+</html>

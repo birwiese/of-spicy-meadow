@@ -1,0 +1,23 @@
+{{ define "main" }}
+{{ with resources.Get "bilder/start.jpg" }}{{ $k := .Resize "900x webp" }}{{ $g := .Resize "1800x webp" }}
+<section class="auftakt">
+  <img src="{{ $g.RelPermalink }}" srcset="{{ $k.RelPermalink }} 900w, {{ $g.RelPermalink }} 1800w" sizes="100vw" width="{{ $g.Width }}" height="{{ $g.Height }}" alt="Drei Golden Retriever sitzen nebeneinander im Garten">
+</section>{{ end }}
+<div class="breite">
+  <div class="titelblock"><h1>of spicy Meadow</h1><p>Golden Retriever Zucht im DRC, VDH und FCI</p></div>
+  {{ $hunde := site.GetPage "/hunde" }}{{ $wuerfe := site.GetPage "/wuerfe" }}
+  <section><h2>Unsere Hunde</h2>
+    {{ partial "karten.html" (where $hunde.RegularPages "Params.verstorben" "ne" true) }}
+    <p><a href="{{ $hunde.RelPermalink }}">Alle Hunde, auch unsere früheren</a></p></section>
+  <section><h2>Würfe</h2>{{ partial "karten.html" $wuerfe.RegularPages }}</section>
+  <section class="text">{{ .Content }}</section>
+  <section id="kontakt" class="kontakt"><h2>Kontakt</h2>
+    <p>Wenn Sie Interesse an einem Welpen haben, dann kontaktieren Sie uns gerne.</p>
+    {{ partial "kontakt.html" . }}
+    <p>Birgit Wiese, Danne 8, 38518 Gifhorn</p></section>
+  <section><h2>Züchterverbände</h2><ul class="verbaende">
+    {{ range slice (dict "b" "drc" "n" "Deutscher Retriever Club" "u" "https://www.drc.de") (dict "b" "vdh" "n" "Verband für das Deutsche Hundewesen" "u" "https://www.vdh.de") (dict "b" "fci" "n" "Fédération Cynologique Internationale" "u" "https://www.fci.be/de/") }}
+    {{ $x := . }}{{ with resources.Get (printf "bilder/%s.png" .b) }}{{ $i := .Fit "320x180" }}<li><a href="{{ $x.u }}"><img src="{{ $i.RelPermalink }}" width="{{ $i.Width }}" height="{{ $i.Height }}" alt="{{ $x.n }}" loading="lazy"></a></li>{{ end }}{{ end }}
+  </ul></section>
+</div>
+{{ end }}

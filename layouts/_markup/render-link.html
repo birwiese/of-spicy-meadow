@@ -1,0 +1,3 @@
+{{- $u := .Destination -}}{{- if hasPrefix $u "/" }}{{ with site.GetPage (strings.TrimSuffix "/" $u) }}{{ $u = .RelPermalink }}{{ else }}{{ errorf "Link %q in %s führt ins Leere" $u .PageInner.Path }}{{ end }}{{ end -}}
+<a href="{{ $u | safeURL }}">{{ .Text }}</a>
+{{- /* chomp */ -}}

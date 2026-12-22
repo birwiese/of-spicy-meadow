@@ -1,0 +1,21 @@
+# Zum Umzug: baseURL = "https://www.of-spicy-meadow.de/" und unten testseite = false
+baseURL = "https://birwiese.github.io/of-spicy-meadow/"
+locale = "de-DE"
+title = "of spicy Meadow"
+publishDir = "docs"
+disableKinds = ["taxonomy", "term", "rss"]
+enableRobotsTXT = true
+
+[params]
+  testseite = true  # Suchmaschinen sollen die Testadresse nicht aufnehmen
+  beschreibung = "Golden Retriever Zucht of spicy Meadow in Gifhorn, Mitglied in DRC, VDH und FCI"
+  # Rückwärts geschrieben und base64-kodiert, damit Adresssammler sie nicht finden.
+  # Neu erzeugen: printf 'name@example.org' | rev | tr -d '\n' | base64
+  mail = "ZW1hbi5lc2Vpd0B0aWdyaWI="
+  telefon = "MTQ4MTcgMTczNSA5NCs="
+
+[imaging.webp]
+  quality = 80
+
+[imaging.jpeg]
+  quality = 85

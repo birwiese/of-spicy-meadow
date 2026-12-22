@@ -1,0 +1,4 @@
+{{ define "main" }}<div class="breite"><h1>{{ .Title }}</h1>{{ .Content }}
+{{ partial "karten.html" (where .RegularPages "Params.verstorben" "ne" true) }}
+{{ with where .RegularPages "Params.verstorben" true }}<h2>In Erinnerung</h2>{{ partial "karten.html" . }}{{ end }}
+</div>{{ end }}

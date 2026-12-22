@@ -1,0 +1,6 @@
+{{- $um := "" }}{{ range split (site.Params.mail | base64Decode) "" }}{{ $um = print . $um }}{{ end -}}
+{{- $ut := "" }}{{ range split (site.Params.telefon | base64Decode) "" }}{{ $ut = print . $ut }}{{ end -}}
+<ul class="kontaktwege" data-offen="{{ .Params.kontakt | default false }}">
+<li data-art="mailto" data-k="{{ site.Params.mail }}">E-Mail: {{ replace (replace $um "@" " (at) ") "." " (punkt) " }}</li>
+<li data-art="tel" data-k="{{ site.Params.telefon }}">Telefon: {{ replace $ut " " " / " }}</li>
+</ul>

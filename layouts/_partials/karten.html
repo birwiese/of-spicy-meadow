@@ -1,0 +1,4 @@
+<ul class="karten">{{ range . }}{{ $a := .Params.ausschnitt | default "Smart" }}{{ $h := .Params.hoehe }}<li><a href="{{ .RelPermalink }}">
+{{ with .Resources.Get "titelbild.jpg" }}{{ if ne $h nil }}{{ $i := .Resize "600x webp" }}<img src="{{ $i.RelPermalink }}" width="600" height="450" alt="" loading="lazy" style="object-position:50% {{ $h }}%">
+{{ else }}{{ $i := .Fill (printf "600x450 webp %s" $a) }}<img src="{{ $i.RelPermalink }}" width="600" height="450" alt="" loading="lazy">{{ end }}{{ end }}
+<span>{{ .Title }}{{ if .Params.verstorben }}{{ partial "verstorben.html" . }}{{ end }}</span></a></li>{{ end }}</ul>

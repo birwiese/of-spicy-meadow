@@ -1,0 +1,6 @@
+{{ define "main" }}<article class="breite {{ .Section }}">
+<h1>{{ .Title }}{{ if .Params.verstorben }}{{ partial "verstorben.html" . }}{{ end }}</h1>
+{{ with .Resources.Get "titelbild.jpg" }}{{ $i := .Fit "1200x1000 webp" }}<img class="titelbild" src="{{ $i.RelPermalink }}" width="{{ $i.Width }}" height="{{ $i.Height }}" alt="{{ $.Title }}">{{ end }}
+<div class="text">{{ .Content }}{{ if .Params.kontakt }}{{ partial "kontakt.html" . }}{{ end }}</div>
+{{ if .Section }}{{ with .Parent }}<p class="zurueck"><a href="{{ .RelPermalink }}">Zur Übersicht: {{ .Title }}</a></p>{{ end }}{{ end }}
+</article>{{ end }}

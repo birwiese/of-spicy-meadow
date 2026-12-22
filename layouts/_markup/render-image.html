@@ -1,0 +1,4 @@
+{{- $b := or (.PageInner.Resources.Get .Destination) (resources.Get (printf "bilder/%s" .Destination)) -}}
+{{- if not $.PlainText }}{{ warnf "Bildbeschreibung fehlt: %s in %s" .Destination .PageInner.Path }}{{ end -}}
+{{- with $b }}{{ $i := .Fit "900x900 webp" }}<a class="bild" href="{{ .RelPermalink }}"><img src="{{ $i.RelPermalink }}" width="{{ $i.Width }}" height="{{ $i.Height }}" alt="{{ or $.PlainText (printf "Foto: %s" $.PageInner.Title) }}" loading="lazy">{{ with $.Title }}<span class="unterschrift">{{ . }}</span>{{ end }}</a>
+{{- else }}{{ errorf "Bild %q fehlt in %s" .Destination .PageInner.Path }}{{ end -}}
